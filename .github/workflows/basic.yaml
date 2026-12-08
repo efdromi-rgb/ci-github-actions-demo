@@ -4,15 +4,14 @@ on:
     branches:
       - main
 
-Jobs:
-  Print message while a push:
+jobs:
+  print-message:
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
-      
+
       - name: Print a message
         run: |
           echo "Hello, CI with GitHub Actions!"
-          
