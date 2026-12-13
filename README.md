@@ -20,13 +20,34 @@ The matrix uses `fail-fast: false`, so every Python version is tested even if on
 
 The `Scheduled Running` workflow in `.github/workflows/scheduler.yaml` runs daily at midnight UTC (`0 0 * * *`). It checks out the repository and prints `Scheduled build completed successfully!` to confirm that the scheduled job completed.
 
-## Tasks
+## Configure a self-hosted runner
 
-- Run the tests locally:
+To run the Basic workflow on a self-hosted Ubuntu 22.04 runner, change its `runs-on` value in `.github/workflows/basic.yaml`:
 
-  ```bash
-  python -m unittest discover -s . -p "test_*.py"
-  ```
+```yaml
+runs-on: [self-hosted, linux, x64, ubuntu-22.04]
+```
 
-- Add or update tests in `test_*.py` files.
-- Push changes to `main` to trigger the automated test workflow.
+The runner must have the `self-hosted`, `linux`, `x64`, and `ubuntu-22.04` labels.
+
+1. Open the repository on GitHub.
+2. Go to **Settings → Actions → Runners**.
+3. Select **New self-hosted runner**.
+4. Choose **Linux** and **x64**.
+5. Follow the commands shown by GitHub to download and configure the runner.
+6. When configuring the runner, add the `ubuntu-22.04` label:
+
+   ```bash
+   ./config.sh --url https://github.com/<owner>/<repository> --token <registration-token> --labels ubuntu-22.04
+   ```
+
+   Replace `<owner>`, `<repository>`, and `<registration-token>` with the values shown by GitHub. Registration tokens are temporary and should never be committed to the repository.
+
+7. Start the runner:
+
+   ```bash
+   ./run.sh
+   ```
+
+Keep the runner process running while jobs are queued. To run it as a service, use the service installation commands shown by GitHub.
+
